@@ -84,8 +84,10 @@ export class Table extends Dispatcher {
   netGUI: ParamGUI; // paramGUIs[2]
   /** initial visibility for toggleText */
   initialVis = false;
-  /** scale to radius */
-  sr(v = .5) { return v * TP.hexRad / 60 } // scale to hexRad
+  /** scale to hexRad [nominal: 60]
+   * @param v a distance to be scaled by current TP.hexRad/60
+   */
+  sr(v: number) { return v * TP.hexRad / 60 } // scale to hexRad (see Dec 30, 2024 @ 9pm; ec0db93)
 
   undoCont: Container = new NamedContainer('undoCont');
   undoShape: Shape = new Shape();
@@ -425,7 +427,7 @@ export class Table extends Dispatcher {
    * makeParamGUI(parent)   -> gui1.ymax
    * makeParamGUI2(parent)  -> gui2.ymax
    */
-  makeGUIs(scale = this.sr(1), cx = -200, cy = 250, dy = 20) {
+  makeGUIs(scale = 1, cx = -200, cy = 250, dy = 20) {
     const scaleCont = this.scaleCont;
     let wmax = 0, ymax = 0;
     const guiWYmax = (gui: ParamGUI) => {
